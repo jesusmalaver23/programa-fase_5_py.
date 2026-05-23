@@ -1,0 +1,74 @@
+
+
+# datos = nombre, lunes ,martes, miercoles, jueves, viernes
+nombre = [
+    {"ivan_peña": {"lunes": 0, "martes": 0, "miercoles": 0, "jueves": 0, "viernes": 0}},
+    {"celeste_peña": {"lunes": 0, "martes": 0, "miercoles": 0, "jueves": 0, "viernes": 0}},
+    {"yudy_fonseca": {"lunes": 0, "martes": 0, "miercoles": 0, "jueves": 0, "viernes": 0}},
+    {"jesus_peña": {"lunes": 0, "martes": 0, "miercoles": 0, "jueves": 0, "viernes": 0}}
+]
+# ingresar datos de horas trabajadas por cada elemento
+def ingresar_datos():
+    for persona in nombre:
+        for key in persona:
+            print(f"ingrese horas trabajadas en numeros por {key}")
+            for dia in persona[key]:
+                while True:
+                    try:
+                        horas = int(input(f"{dia}: "))
+                        persona[key][dia] = horas
+                        break
+                    except ValueError:
+                        print("ingrese un numero valido")
+
+                                 
+# calcular el total de horas trabajadas por cada persona              
+def calcular_total_horas():
+    for persona in nombre:
+        for key in persona:
+            total_horas = sum(persona[key].values())
+            print(f"Total de horas trabajadas por {key}: {total_horas}")
+
+# clasificar de jornada estandar o sobretiempo
+def clasificacion_de_la_jornada():
+    for persona in nombre:
+        for key in persona:
+            total_horas = sum(persona[key].values())
+            if total_horas <= 40:
+                print(f"{key} horario estandar.")    
+            else:
+                print(f"{key} sobretiempo.")
+
+# generar informe nombre, horastrabajadas y clasificacion de la jornada
+def informe_final():
+    for persona in nombre:
+        for key in persona:
+            total_horas = sum(persona[key].values())
+            if total_horas <= 40:
+                print(f"{key} horario estandar con {total_horas} horas trabajadas.")    
+            else:
+                print(f"{key} sobretiempo con {total_horas} horas trabajadas.")
+
+ # llamar a las funciones para ejecutar el programa               
+ingresar_datos()
+calcular_total_horas()
+clasificacion_de_la_jornada()
+informe_final()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
